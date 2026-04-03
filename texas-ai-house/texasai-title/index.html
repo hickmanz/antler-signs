@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas AI House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anta&family=Audiowide&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      background: #0a0a0a;
+      color: #f0f4ff;
+      font-family: 'Anta', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: url('bg.png') center center / cover no-repeat;
+      z-index: 0;
+    }
+
+    .bg-tint {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 35, 40, 0.55);
+      z-index: 1;
+    }
+
+    .nebula {
+      position: fixed;
+      inset: -20%;
+      width: 140%;
+      height: 140%;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 25%, rgba(255, 138, 80, 0.45), transparent 50%),
+        radial-gradient(ellipse 60% 55% at 80% 30%, rgba(168, 85, 247, 0.40), transparent 50%),
+        radial-gradient(ellipse 80% 60% at 50% 85%, rgba(232, 67, 147, 0.35), transparent 50%),
+        radial-gradient(ellipse 50% 40% at 65% 55%, rgba(255, 100, 50, 0.30), transparent 50%);
+      pointer-events: none;
+      z-index: 2;
+      animation: nebula-drift 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebula-drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(3%, -2%) scale(1.03); }
+      66%  { transform: translate(-2%, 3%) scale(0.98); }
+      100% { transform: translate(1%, -1%) scale(1.02); }
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10, 5, 20, 0.15) 0%,
+        transparent 35%,
+        transparent 60%,
+        rgba(10, 5, 20, 0.45) 90%,
+        rgba(10, 5, 20, 0.80) 100%
+      );
+      z-index: 3;
+    }
+
+    .hero-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 4;
+      padding: 4vh 4vw;
+    }
+
+    .hero {
+      text-align: center;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      0%   { opacity: 0; transform: translateY(2vh); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .title {
+      font-size: clamp(3rem, 8vw, 10rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow:
+        0 0 clamp(20px, 3vw, 60px) rgba(255, 100, 50, 0.4),
+        0 0 clamp(60px, 8vw, 160px) rgba(200, 50, 120, 0.2);
+    }
+
+    /* ─── sponsors bar ─── */
+
+    .sponsors {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5vw;
+      padding: 2.5vh 4vw 3vh;
+      width: 100%;
+      animation: fadeInUp 1s ease-out 0.4s both;
+    }
+
+    .sponsors::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      width: 80%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .sponsor-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(1.4rem, 3.5vw, 3.2rem);
+      opacity: 1;
+    }
+
+    .sponsor-logo svg {
+      height: 100%;
+      width: auto;
+    }
+
+    .sponsor-placeholder {
+      font-family: 'Audiowide', system-ui, sans-serif;
+      font-size: clamp(0.7rem, 1.6vw, 1.4rem);
+      letter-spacing: 0.08em;
+      color: rgba(240, 244, 255, 0.5);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hackai-wordmark {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: clamp(1.4rem, 3.5vw, 3.2rem);
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="bg-tint"></div>
+  <div class="nebula"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="hero-wrap">
+    <div class="hero">
+      <h1 class="title">Texas AI House</h1>
+    </div>
+  </div>
+
+  <div class="sponsors">
+    <!-- AITex -->
+    <div class="sponsor-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 857.5 231.3" fill="#fff">
+        <path d="M302,84.3v40h-73.5c-.4,0-1.5,1.3-2.5,1l.5,2,60.1,61-27.9,26.9-59.1-59-3.5-1c.6,1.6-1,3.7-1,4.5v71.5h-40v-73.5c0-32,38-73.5,70.5-73.5h76.5Z"/>
+        <path d="M148,231.3h-40c-.9-26.3,2-53-2-79l-3.5,1-56.2,55.9-2.8-.8-25.4-25.7,55.9-58.4H1.5l-1.5-1.5v-38.5h77.5c9.9,0,28.8,9.3,36.8,15.2,44.6,32.4,31.8,83.8,33.7,131.8Z"/>
+        <path d="M544,200.3h-18v-21c-7.1,10.8-13,18.8-26.2,22.3-34.6,9-67.9-13.1-58-51,8.8-33.3,53.7-27.8,80.2-28.3,2.1-39.9-41.9-25.5-67-27v-19l24.5-2c28.1-2,64.5,5.4,64.5,40.5v85.5ZM489.5,139.3c-39.3,2-35.4,50.7,5.9,45.9,12.2-1.4,26.6-12.3,26.6-25.4v-19l-1.5-1.5h-31Z"/>
+        <path d="M143.8.5c61.7-8.4,67,84.3,7.6,85.6-52.8,1.1-58.7-78.7-7.6-85.6Z"/>
+        <path d="M767,76.3c6.9,12,14.2,24,22,35.5s6.1,10.5,8.5,10.5c2.4-.3,3.2-2.8,4.5-4.5,9.3-12.6,15.9-28.9,25.5-41.5h22.5l-36.7,58.5,44.2,63.5-1,2h-22l-34.5-49.3-3.4-1.6-35.1,50.8h-21.5l41-62.5-39-61.5h25Z"/>
+        <path d="M680,38.3v36.5l1.5,1.5h41.5v17h-43v70.5c0,.5,2.3,7.3,2.8,8.2,2.3,4.4,9.8,9.3,14.7,9.3h25.5v20h-27.5c-16.8,0-36.5-14.7-36.5-32.5v-75.5h-20.5l-1.5-1.5v-15.5h22v-38h21Z"/>
+        <polygon points="613 76.3 613 200.3 591.5 200.3 590 198.8 590 94.3 572.5 94.3 571 92.8 571 77.8 572.5 76.3 613 76.3"/>
+        <path d="M592.7,28.5c27.5-4.7,22.7,36.8-3.3,26.8-10.9-4.2-10.5-24.5,3.3-26.8Z"/>
+      </svg>
+    </div>
+
+    <!-- WebAI -->
+    <div class="sponsor-logo">
+      <svg width="96" height="19" viewBox="0 0 96 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19.6163 3L16.4045 14.9667L12.9954 3.15907H9.80111L6.39203 14.9667L3.18017 3H0L4.30713 18H8.41705L11.4 7.32755L14.3829 18H18.4929L22.8 3H19.6163Z" fill="#fff"/>
+        <path d="M37.0498 10.1707C37.0498 6.26251 34.3416 3.1001 30.1777 3.1001C26.0139 3.1001 22.7998 6.36804 22.7998 10.7159C22.7998 15.0638 25.9657 18.3001 30.281 18.3001C32.8068 18.3001 35.4118 17.0232 36.7367 14.5924C36.7367 14.5924 37.0498 13.9241 37.0498 13.5653C37.0498 13.4914 37.0464 13.421 37.036 13.3612H34.3106C33.2714 14.8141 31.9259 15.4754 30.281 15.4754C27.8102 15.4754 25.9829 13.7587 25.8487 11.5707H36.9294C37.0188 11.0994 37.0498 10.628 37.0498 10.1707ZM25.9244 9.31588C26.2961 7.26506 27.9616 5.81928 30.1468 5.81928C32.2012 5.81928 33.8805 7.26154 34.0594 9.31588H25.9244Z" fill="#fff"/>
+        <path d="M46.9348 3.11093C44.4962 3.11093 42.9135 4.02136 41.8501 5.40282V0H38.8501V17.9977H41.8501V16.0046C42.9135 17.3861 44.4962 18.3 46.9348 18.3C51.0222 18.3 54.1501 15.1117 54.1501 10.6299C54.1501 6.14804 51.0222 3.11093 46.9348 3.11093ZM46.578 15.5968C43.8069 15.5968 41.8325 13.319 41.8325 10.6299C41.8325 7.94078 43.8243 5.8141 46.578 5.8141C49.3318 5.8141 51.1885 7.94078 51.1885 10.6299C51.1885 13.319 49.3492 15.5968 46.578 15.5968Z" fill="#fff"/>
+        <path d="M63.7931 0H60.8644L53.7002 18H56.9106L58.4605 13.8984H66.1899L67.7398 18H70.9502L63.7931 0ZM62.327 3.66719L65.1921 11.5164H59.4654L62.327 3.66719Z" fill="#fff"/>
+        <path d="M72 0V18H75V0H72Z" fill="#fff"/>
+        <path d="M96 0H78V18H96V0Z" fill="#fff"/>
+      </svg>
+    </div>
+
+    <!-- HackAI -->
+    <div class="sponsor-logo">
+      <span class="hackai-wordmark">HACK_AI</span>
+    </div>
+
+    <!-- Antler -->
+    <div class="sponsor-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117 28" fill="none">
+        <g clip-path="url(#clip0_694_7284)">
+          <path d="M44.2258 6.16674H46.9539V21.891H44.629L35.942 10.7108V21.891H33.2139V6.16674H35.7797L44.2258 17.0443V6.16674Z" fill="#fff"/>
+          <path d="M52.1328 8.67597H57.123V21.8386H59.9192V8.67597H64.9146V6.10918H52.1328V8.67597Z" fill="#fff"/>
+          <path d="M72.8631 6.10918H70.0879V21.8386H81.147V19.324H72.8631V6.10918Z" fill="#fff"/>
+          <path d="M106.391 13.9138V8.63933H110.423C112.47 8.63933 113.685 9.55231 113.685 11.2426V11.2792C113.685 12.8704 112.423 13.9138 110.439 13.9138H106.391V13.9138ZM112.743 15.891C114.952 15.265 116.502 13.7103 116.502 11.1331V11.0861C116.502 9.71404 116.047 8.54542 115.199 7.69504C114.183 6.67771 112.633 6.11427 110.648 6.11427H103.621V21.8385H106.391V16.3606H109.863L113.732 21.8385H116.995L112.738 15.891H112.743Z" fill="#fff"/>
+          <path d="M86.2891 8.5925V21.8386H97.9713V19.371H88.7554V15.1451H95.8191V12.6827H88.7554V8.5925H97.9713V6.10918H86.2891V8.5925Z" fill="#fff"/>
+          <path d="M0 9.91821e-05V28.0001H27.9828V9.91821e-05H0ZM19.2591 21.8909L13.939 9.40647L8.62419 21.8909H5.79659L12.7085 6.10929H15.2743L22.1758 21.8857H19.2539L19.2591 21.8909Z" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

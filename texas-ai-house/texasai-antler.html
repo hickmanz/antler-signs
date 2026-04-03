@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas AI House – Antler</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      background: #0a0a0a;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.8), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,.5), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,.6), transparent),
+        radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,.4), transparent),
+        radial-gradient(1px 1px at 160px 120px, rgba(255,255,255,.7), transparent),
+        radial-gradient(2px 2px at 200px 60px, rgba(168,85,247,.6), transparent),
+        radial-gradient(1px 1px at 250px 150px, rgba(255,255,255,.5), transparent),
+        radial-gradient(2px 2px at 300px 40px, rgba(255,138,80,.4), transparent);
+      background-size: 350px 200px;
+      animation: twinkle 8s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0%   { opacity: .4; }
+      100% { opacity: .7; }
+    }
+
+    .nebula {
+      position: fixed;
+      inset: -30%;
+      width: 160%;
+      height: 160%;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 25%, rgba(255, 138, 80, 0.45), transparent 50%),
+        radial-gradient(ellipse 60% 55% at 80% 30%, rgba(168, 85, 247, 0.40), transparent 50%),
+        radial-gradient(ellipse 80% 60% at 50% 85%, rgba(232, 67, 147, 0.35), transparent 50%),
+        radial-gradient(ellipse 50% 40% at 65% 55%, rgba(255, 100, 50, 0.30), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+      animation: nebula-drift 15.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebula-drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      25%  { transform: translate(8%, -5%) scale(1.06); }
+      50%  { transform: translate(-4%, 7%) scale(0.95); }
+      75%  { transform: translate(-7%, -3%) scale(1.04); }
+      100% { transform: translate(5%, 4%) scale(0.97); }
+    }
+
+    .logo {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo svg {
+      width: 70vw;
+      height: auto;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="nebula"></div>
+
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 117 28" fill="none">
+      <g clip-path="url(#clip0_694_7284)">
+        <path d="M44.2258 6.16674H46.9539V21.891H44.629L35.942 10.7108V21.891H33.2139V6.16674H35.7797L44.2258 17.0443V6.16674Z" fill="currentColor"/>
+        <path d="M52.1328 8.67597H57.123V21.8386H59.9192V8.67597H64.9146V6.10918H52.1328V8.67597Z" fill="currentColor"/>
+        <path d="M72.8631 6.10918H70.0879V21.8386H81.147V19.324H72.8631V6.10918Z" fill="currentColor"/>
+        <path d="M106.391 13.9138V8.63933H110.423C112.47 8.63933 113.685 9.55231 113.685 11.2426V11.2792C113.685 12.8704 112.423 13.9138 110.439 13.9138H106.391V13.9138ZM112.743 15.891C114.952 15.265 116.502 13.7103 116.502 11.1331V11.0861C116.502 9.71404 116.047 8.54542 115.199 7.69504C114.183 6.67771 112.633 6.11427 110.648 6.11427H103.621V21.8385H106.391V16.3606H109.863L113.732 21.8385H116.995L112.738 15.891H112.743Z" fill="currentColor"/>
+        <path d="M86.2891 8.5925V21.8386H97.9713V19.371H88.7554V15.1451H95.8191V12.6827H88.7554V8.5925H97.9713V6.10918H86.2891V8.5925Z" fill="currentColor"/>
+        <path d="M0 9.91821e-05V28.0001H27.9828V9.91821e-05H0ZM19.2591 21.8909L13.939 9.40647L8.62419 21.8909H5.79659L12.7085 6.10929H15.2743L22.1758 21.8857H19.2539L19.2591 21.8909Z" fill="currentColor"/>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

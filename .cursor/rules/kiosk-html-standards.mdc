@@ -1,0 +1,80 @@
+---
+description: HTML authoring standards for kiosk display slides -- sizing, animation, structure
+globs: **/*.html
+alwaysApply: false
+---
+
+# Kiosk HTML Slide Standards
+
+These slides display on office TVs of many sizes. Every page must look correct at any resolution with no scrolling.
+
+## Self-Contained Structure
+
+- All CSS in a single `<style>` tag in `<head>`. No external `.css` files (CDN font `<link>` tags are the exception).
+- If JS is needed, use an inline `<script>` at the end of `<body>`.
+- Every file starts with the standard reset and viewport lock:
+
+```html
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+```
+
+## Sizing and Responsiveness
+
+- **No fixed pixel dimensions** for layout, containers, or content sizing.
+- Use `vw`, `vh`, `vmin`, `vmax`, `%` for all sizing. These scale linearly across 1080p to 4K displays.
+- **Do not cap sizes.** Never use `clamp()` or `min()` with an upper bound -- on 4K screens the cap makes content too small. If a minimum floor is needed, use `max()` (e.g. `font-size: max(1rem, 2vw);`).
+- Text sizing should use viewport units directly, e.g. `font-size: 3.8vw;`.
+- Pixels are only acceptable for fine details: borders, box-shadows, small gaps (`< 8px`), border-radius.
+- Logo and image containers scale with the viewport -- never a fixed width like `width: 470px`.
+- Padding and margins use `vw`/`vh`/`vmin` or percentages.
+
+## Animation Requirements
+
+- Every slide must include **at least one** subtle CSS animation for professional ambient motion.
+- Preferred techniques (combine as appropriate):
+  - Slow vertical float: `translateY` oscillation over 4-6s.
+  - Gradient shift: `background-position` cycling over 6-8s.
+  - Gentle opacity pulse: oscillate between e.g. 0.4 and 0.7 over 6-10s.
+  - Slow scale breathing: tiny `scale` change (1.0 to 1.02) over 6-8s.
+- Minimum animation duration: **4 seconds**. Use `ease-in-out` timing.
+- This is ambient signage -- avoid jarring, fast, or attention-grabbing motion.
+- Use CSS `@keyframes` only. No JS-driven animation unless strictly required.
+
+## Visual Defaults
+
+- Dark background (each project picks its own palette).
+- Light text (`#f0f4ff` or similar) for contrast.
+- `-webkit-font-smoothing: antialiased` on `body`.
+- `overflow: hidden` on both `html` and `body` -- no scrolling, ever.
+
+## Starter Template
+
+Use this as the base for every new slide:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITLE</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      background: #0a0a0a;
+      color: #f0f4ff;
+      font-family: system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- content here -->
+</body>
+</html>
+```

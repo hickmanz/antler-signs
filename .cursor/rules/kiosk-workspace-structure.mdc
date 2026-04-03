@@ -1,0 +1,26 @@
+---
+description: Workspace folder and file organization for kiosk slide projects
+alwaysApply: true
+---
+
+# Kiosk Workspace Structure
+
+This workspace contains HTML "slides" for office kiosk displays shown on TVs of varying sizes.
+
+## Project Folders
+
+- Each project gets its own folder at the workspace root (e.g. `openclaw/`, `clawcon/`, `sponsors/`).
+- Project folders are the only top-level items besides `.cursor/`.
+
+## File Placement
+
+- **Simple pages** (no external assets): a named `.html` file directly in the project folder.
+  - Example: `sponsors/sponsor-grid.html`
+- **Pages with dependencies** (images, video, SVGs, fonts, data): move into a **named subfolder** and rename the HTML to `index.html`.
+  - Example: `clawcon/upcoming/index.html` + `clawcon/upcoming/bg-video.mp4`
+
+## Constraints
+
+- No shared or global asset folders -- each project is fully self-contained.
+- No build tools, bundlers, or package managers. Plain HTML/CSS/JS only.
+- External CDN links (Google Fonts, Fontshare, etc.) are acceptable.

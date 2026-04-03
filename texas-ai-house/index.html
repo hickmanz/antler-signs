@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas AI House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      background: #0a0a0a;
+      color: #f0f4ff;
+      font-family: 'Space Mono', monospace;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 4vmin 4vmin;
+      animation: grid-drift 20s linear infinite;
+    }
+
+    @keyframes grid-drift {
+      0%   { background-position: 0 0; }
+      100% { background-position: 4vmin 4vmin; }
+    }
+
+    .glow {
+      position: absolute;
+      width: 50vmax;
+      height: 50vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,122,255,0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: glow-breathe 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes glow-breathe {
+      0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+      50%      { opacity: 0.8; transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3vh;
+    }
+
+    .label {
+      font-size: clamp(0.65rem, 1.2vw, 1rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(240, 244, 255, 0.4);
+      animation: label-fade 6s ease-in-out infinite;
+    }
+
+    @keyframes label-fade {
+      0%, 100% { opacity: 0.4; }
+      50%      { opacity: 0.7; }
+    }
+
+    .title {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(4rem, 10vw, 12rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .title .ai {
+      display: inline-block;
+      background: linear-gradient(135deg, #007aff 0%, #5ac8fa 50%, #007aff 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-shift 6s ease-in-out infinite;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    .divider {
+      width: 8vw;
+      height: 2px;
+      background: rgba(240, 244, 255, 0.12);
+      border: none;
+    }
+
+    .tagline {
+      font-size: clamp(0.8rem, 1.6vw, 1.4rem);
+      color: rgba(240, 244, 255, 0.5);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow"></div>
+
+  <div class="content">
+    <span class="label">Austin, Texas</span>
+    <h1 class="title">Texas <span class="ai">AI</span> House</h1>
+    <hr class="divider">
+    <p class="tagline">Where builders meet</p>
+  </div>
+</body>
+</html>
